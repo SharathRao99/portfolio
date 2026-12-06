@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Bangers } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -11,12 +10,12 @@ import BackgroundAnimation from "../components/BackgroundAnimation";
 import ScrollProgress from "../components/motion/ScrollProgress";
 import SmoothScroll from "../components/motion/SmoothScroll";
 import BackToTop from "../components/motion/BackToTop";
+import ChatWidget from "../components/chat/ChatWidget";
 import CommandPalette from "../components/CommandPalette";
 import WebMCPTools from "../components/WebMCPTools";
-import { animModeScript } from "../components/animation-mode/AnimationModeProvider";
 import { personalInfo } from "../lib/data";
+import { SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://sharath-portfolio.vercel.app";
 
 // woff2 subsets of the same variable fonts (wght 100–900 intact), trimmed to
 // the latin + punctuation/arrow ranges this site actually renders. 132KB of
@@ -39,17 +38,6 @@ const geistMono = localFont({
   preload: true,
   fallback: ["ui-monospace", "monospace"],
 });
-// Comic display font for Avengers mode only. next/font self-hosts it at build
-// (no runtime CDN). preload:false + the fact that the family is referenced ONLY
-// under [data-anim="avengers"] means the browser never downloads it in the
-// default theme — the woff2 loads lazily the first time a comic heading renders.
-const bangers = Bangers({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-comic",
-  display: "swap",
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -57,7 +45,7 @@ export const metadata: Metadata = {
     default: "Sharath B C | Full Stack Developer",
     template: "%s | Sharath B C",
   },
-  description: "Full-Stack Developer with 3+ years of hands-on experience in frontend, backend, and mobile app development. Specialist in React.js, Next.js, and Node.js.",
+  description: "Full-Stack Developer with 3+ years of experience building production software with React, Next.js, Node.js and Python: payment and booking systems, multi-tenant platforms, e-signature workflows and AI-integrated features.",
   keywords: [
     "Sharath B C",
     "Full Stack Developer",
@@ -146,11 +134,8 @@ export default function RootLayout({
     // next-themes sets the theme class on <html> before hydration
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${bangers.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiase`}
       >
-        {/* restores the saved animation mode onto <html data-anim> before
-            hydration so the correct background mounts on first paint */}
-        <script dangerouslySetInnerHTML={{ __html: animModeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -168,6 +153,7 @@ export default function RootLayout({
           <main id="content" className="flex-1 overflow-x-clip pt-28 md:pt-32">{children}</main>
           <Footer />
           <BackToTop />
+          <ChatWidget />
           <Analytics />
           <SpeedInsights />
         </Providers>
