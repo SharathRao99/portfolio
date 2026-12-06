@@ -1,9 +1,10 @@
 import AnimatedSection from "@/components/motion/AnimatedSection";
 import RevealText from "@/components/motion/RevealText";
 import GhostWord from "@/components/motion/GhostWord";
+import { projectsPageData } from "@/lib/data";
 
 const stats = [
-    { value: "20+", label: "Products shipped" },
+    { value: String(projectsPageData.length), label: "Projects below" },
     { value: "3+", label: "Years of experience" },
     { value: "Web & Mobile", label: "End to end" },
 ];
@@ -16,11 +17,11 @@ export default function ProjectsHero() {
                 <p className="eyebrow mb-5">Projects</p>
                 <RevealText
                     as="h1"
-                    text="Full-Stack Development Expertise"
+                    text="Systems I've built and fixed"
                     className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl"
                 />
                 <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
-                    As a versatile Full-Stack Developer, I specialize in crafting comprehensive digital solutions using React, Next.js, Node.js and Python. From responsive front-end interfaces to secure backend systems with authentication, payments and AI integrations, I bring ideas to life through clean, efficient code. My experience spans web and mobile development, allowing me to deliver seamless experiences across all platforms.
+                    Payments, bookings, e-signature flows and AI features, across client work at Zibtek, personal projects and my earlier work at Raw Conscious. Where a project was a team effort, I list only my own contributions.
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-4">
@@ -33,10 +34,6 @@ export default function ProjectsHero() {
                         </div>
                     ))}
                 </div>
-
-                <p className="mt-8 text-sm text-muted">
-                    Below are the systems I&apos;ve worked on at Zibtek, my personal projects, and my earlier work at Raw Conscious. Where a project was a team effort, I&apos;ve listed only my own contributions.
-                </p>
             </div>
         </AnimatedSection>
     );

@@ -248,7 +248,7 @@ export const projectsPageData: ProjectData[] = [
     {
         title: "SequiDocs3",
         category: "Zibtek",
-        note: "Team project: frontend lead, plus backend fixes",
+        note: "Team project: frontend lead, plus backend fixes. Project since retired",
         description: "The new V3 modules of an existing, complete employee-management platform in the vein of Workday, built for an enterprise client. V3 adds employee hiring and document preparation: building documents and templates, sending them out, and collecting legally binding signatures. I owned frontend delivery, then stepped into the Laravel backend when the signing flow needed rescuing. The project has since been retired.",
         stack: ["React", "Redux", "Bootstrap", "Tiptap", "PostHog", "Laravel 12"],
         keyContributions: [

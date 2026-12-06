@@ -10,11 +10,13 @@ export default function SkillsHero() {
                 <p className="eyebrow mb-5">Skills</p>
                 <RevealText
                     as="h1"
-                    text="Things I'm Good At"
+                    text="Skills, by how I use them"
                     className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl"
                 />
                 <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
-                    I&apos;ve spent the last 3+ years turning business requirements into production software, working across the full stack with React, Next.js, Node.js and Python, and adding AI-powered features where they help. I&apos;m driven by the endless possibilities that technology offers and the rapid evolution of the development landscape.
+                    <span className="font-semibold text-foreground">Daily</span> is what I ship with every week.{" "}
+                    <span className="font-semibold text-foreground">Comfortable</span> is what I&apos;ve shipped with and can pick up fast.{" "}
+                    <span className="font-semibold text-foreground">Familiar</span> is used on real work, but not my first reach.
                 </p>
             </div>
         </AnimatedSection>
