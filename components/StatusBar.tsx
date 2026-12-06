@@ -34,8 +34,8 @@ export default function StatusBar() {
             <div className="container flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2.5 font-mono text-[11px] text-muted md:justify-between">
                 <span className="flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                     </span>
                     available for work · Bangalore, IN
                 </span>

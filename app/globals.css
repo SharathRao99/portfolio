@@ -15,11 +15,11 @@
   --surface-2: #eef2f6;
   --surface-border: #d5dde5;
   --on-accent: #ffffff;
-  --glow-2: rgba(11, 122, 102, 0.1);
-  --acc-300: 20 150 125;
-  --acc-400: 11 122 102;
-  --acc-500: 11 122 102;
-  --acc-600: 8 95 80;
+  --glow-2: rgba(180, 83, 9, 0.1);
+  --acc-300: 217 119 6;
+  --acc-400: 180 83 9;
+  --acc-500: 180 83 9;
+  --acc-600: 146 64 14;
 }
 
 .dark {
@@ -29,12 +29,12 @@
   --surface: #111821;
   --surface-2: #161f2a;
   --surface-border: #223041;
-  --on-accent: #04120e;
-  --glow-2: rgba(74, 222, 192, 0.1);
-  --acc-300: 134 239 214;
-  --acc-400: 74 222 192;
-  --acc-500: 74 222 192;
-  --acc-600: 52 190 160;
+  --on-accent: #1a1100;
+  --glow-2: rgba(255, 176, 32, 0.09);
+  --acc-300: 255 210 110;
+  --acc-400: 255 176 32;
+  --acc-500: 255 176 32;
+  --acc-600: 245 158 11;
 }
 
 html {
@@ -310,39 +310,34 @@ body {
 @keyframes enter-page {
   from {
     opacity: 0;
-    transform: translateY(24px);
-    filter: blur(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
 /* app/template.tsx — replays on every navigation because the element remounts */
 .enter-page {
-  animation: enter-page 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: enter-page 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes section-enter {
   from {
     opacity: 0;
-    transform: translateY(48px);
-    filter: blur(10px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
 /* AnimatedSection: holds its pre-entrance state until scrolled into view */
 [data-section-enter="pending"] {
   opacity: 0;
-  transform: translateY(48px);
-  filter: blur(10px);
+  transform: translateY(20px);
 }
 
 /* Sections still far below the fold are skipped entirely by the renderer.
@@ -354,7 +349,7 @@ body {
 }
 
 [data-section-enter="run"] {
-  animation: section-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: section-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--enter-delay, 0s);
 }
 
@@ -368,6 +363,35 @@ body {
 
 [data-reveal="run"] .reveal-word {
   animation: reveal-word 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0s);
+}
+
+/* Reveal.tsx: content stays visible until JS marks it "hidden" (only for
+   elements that start below the fold), so nothing is lost without JS. */
+[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-reveal-state="shown"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+/* hero flow card: lines "execute" one after another */
+@keyframes flow-line {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.flow-line {
+  animation: flow-line 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--enter-delay, 0s);
 }
 
@@ -387,6 +411,8 @@ body {
     animation: none !important;
   }
 
+  .flow-line,
+  [data-reveal-state],
   .enter-page,
   [data-reveal] .reveal-word,
   [data-section-enter] {

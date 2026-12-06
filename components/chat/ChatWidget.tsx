@@ -408,7 +408,7 @@ export default function ChatWidget() {
                             </svg>
                         )}
                         {!open && (
-                            <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400" />
+                            <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-accent" />
                         )}
                     </span>
                     <span className="text-sm font-semibold tracking-tight">

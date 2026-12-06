@@ -15,7 +15,7 @@ export default function OpengraphImage() {
                     flexDirection: "column",
                     justifyContent: "center",
                     padding: "80px",
-                    background: "#05060d",
+                    background: "#0b0f14",
                     position: "relative",
                     fontFamily: "sans-serif",
                 }}
@@ -30,7 +30,7 @@ export default function OpengraphImage() {
                         height: "600px",
                         borderRadius: "50%",
                         background:
-                            "radial-gradient(circle, rgba(34,211,238,0.28), transparent 65%)",
+                            "radial-gradient(circle, rgba(255,176,32,0.22), transparent 65%)",
                     }}
                 />
                 <div
@@ -42,7 +42,7 @@ export default function OpengraphImage() {
                         height: "700px",
                         borderRadius: "50%",
                         background:
-                            "radial-gradient(circle, rgba(232,121,249,0.22), transparent 65%)",
+                            "radial-gradient(circle, rgba(255,176,32,0.12), transparent 65%)",
                     }}
                 />
                 <div
@@ -54,7 +54,7 @@ export default function OpengraphImage() {
                         height: "500px",
                         borderRadius: "50%",
                         background:
-                            "radial-gradient(circle, rgba(129,140,248,0.25), transparent 65%)",
+                            "radial-gradient(circle, rgba(255,176,32,0.08), transparent 65%)",
                     }}
                 />
 
@@ -63,7 +63,7 @@ export default function OpengraphImage() {
                         display: "flex",
                         alignItems: "center",
                         gap: "12px",
-                        color: "#969ab8",
+                        color: "#93a3b5",
                         fontSize: "26px",
                         letterSpacing: "8px",
                         textTransform: "uppercase",
@@ -76,7 +76,7 @@ export default function OpengraphImage() {
                         marginTop: "24px",
                         fontSize: "110px",
                         fontWeight: 700,
-                        color: "#eef0f8",
+                        color: "#e6edf3",
                         letterSpacing: "-3px",
                     }}
                 >
@@ -85,15 +85,12 @@ export default function OpengraphImage() {
                 <div
                     style={{
                         marginTop: "16px",
-                        fontSize: "44px",
+                        fontSize: "40px",
                         fontWeight: 600,
-                        backgroundImage:
-                            "linear-gradient(90deg, #22d3ee, #818cf8, #e879f9)",
-                        backgroundClip: "text",
-                        color: "transparent",
+                        color: "#ffb020",
                     }}
                 >
-                    builds digital products.
+                    Full-stack systems, built to hold up in production.
                 </div>
                 <div
                     style={{
@@ -101,7 +98,7 @@ export default function OpengraphImage() {
                         display: "flex",
                         gap: "16px",
                         fontSize: "24px",
-                        color: "#969ab8",
+                        color: "#93a3b5",
                     }}
                 >
                     React.js · Next.js · Node.js · React Native · TypeScript
