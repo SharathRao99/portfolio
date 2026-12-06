@@ -53,16 +53,13 @@ export default function Header() {
         className="fixed inset-x-0 top-0 z-[87] flex justify-center px-4 pt-4"
       >
         <div
-          className={`flex w-full max-w-[1200px] items-center justify-between rounded-2xl px-4 py-3 transition-all duration-500 md:px-6 ${
-            scrolled ? 'glass-strong shadow-card-float' : 'border border-transparent'
+          className={`flex w-full max-w-[1200px] items-center justify-between rounded-xl px-4 py-3 transition-all duration-500 md:px-6 ${
+            scrolled ? 'glass-strong' : 'border border-transparent'
           }`}
         >
           <Link href="/" className="group relative z-10">
             <span className="text-lg font-bold tracking-tight md:text-xl">
-              {personalInfo.name.split(' ')[0]}
-              <span className="text-gradient">
-                {' '}{personalInfo.name.split(' ').slice(1).join(' ')}
-              </span>
+              sharath<span className="text-accent">.dev</span>
             </span>
           </Link>
 
@@ -73,18 +70,11 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                    active ? 'text-foreground' : 'text-muted hover:text-foreground'
+                  className={`relative rounded-md px-3.5 py-2 font-mono text-[13px] transition-colors duration-200 ${
+                    active ? 'text-accent' : 'text-muted hover:text-foreground'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                      className="absolute inset-0 rounded-full glass-light"
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
+                  <span className="relative z-10">/{link.label.toLowerCase()}</span>
                 </Link>
               )
             })}
@@ -94,7 +84,7 @@ export default function Header() {
             <button
               onClick={openPalette}
               aria-label="Open command palette"
-              className="glass-light flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-muted transition-colors duration-300 hover:text-foreground"
+              className="flex items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 font-mono text-[11px] text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               <span>⌘</span>K
             </button>
@@ -109,10 +99,9 @@ export default function Header() {
               href={personalInfo.resumeLink}
               target="_blank"
               download
-              className="group relative overflow-hidden rounded-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-glow-sm transition-shadow duration-300 hover:shadow-glow"
+              className="btn-primary !px-4 !py-2"
             >
-              <span className="absolute inset-0 bg-[linear-gradient(110deg,transparent_25%,rgba(255,255,255,0.35)_50%,transparent_75%)] bg-[length:250%_100%] animate-shimmer" aria-hidden />
-              <span className="relative z-10">Resume</span>
+              resume.pdf
             </Link>
           </div>
 
@@ -120,7 +109,7 @@ export default function Header() {
             <button
               onClick={openPalette}
               aria-label="Open command palette"
-              className="glass-light flex h-10 w-10 items-center justify-center rounded-full font-mono text-xs text-muted"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--surface-border)] font-mono text-xs text-muted"
             >
               &gt;_
             </button>
@@ -128,7 +117,7 @@ export default function Header() {
             <button
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="relative z-[70] flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full glass-light"
+              className="relative z-[70] flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-md border border-[var(--surface-border)]"
             >
               <motion.span
                 animate={isMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
@@ -174,7 +163,7 @@ export default function Header() {
                     href={link.href}
                     onClick={() => setIsMenuOpen(false)}
                     className={`block py-1 text-xl font-bold tracking-tight transition-colors ${
-                      pathname === link.href ? 'text-gradient' : 'text-foreground'
+                      pathname === link.href ? 'text-accent' : 'text-foreground'
                     }`}
                   >
                     {link.label}
@@ -200,7 +189,7 @@ export default function Header() {
                 href={personalInfo.resumeLink}
                 target="_blank"
                 download
-                className="w-max rounded-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 px-6 py-3 font-semibold text-white shadow-glow-sm"
+                className="btn-primary w-max"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {navData.downloadResumeText}

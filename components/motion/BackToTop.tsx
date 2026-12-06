@@ -29,7 +29,7 @@ export default function BackToTop() {
                     whileTap={{ scale: 0.92 }}
                     onClick={scrollToTop}
                     aria-label="Back to top"
-                    className="glass-strong fixed bottom-6 right-6 z-[85] flex h-12 w-12 items-center justify-center rounded-full shadow-card-float"
+                    className="glass-strong fixed bottom-6 left-6 z-[85] flex h-12 w-12 items-center justify-center rounded-full shadow-card-float"
                 >
                     <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90">
                         <motion.circle

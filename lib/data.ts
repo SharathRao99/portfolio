@@ -13,10 +13,10 @@ export const navData = {
 };
 
 export const heroData = {
-    title: "Hello, Know me better",
-    description: "Full-Stack Developer with 3+ years of experience turning business requirements into production software, from planning and architecture through to delivery. I work across React, Next.js, Node.js and Python, with depth in payment and booking systems, multi-tenant platforms with role-based access, document and e-signature workflows, and AI-integrated features.",
-    ctaText: "Know More",
-    ctaLink: "/about",
+    title: "open to opportunities · Bangalore",
+    description: "I'm Sharath. Three years shipping payments, multi-tenant access, e-signature flows and AI features with React, Next.js, Node and Python.",
+    ctaText: "View case studies",
+    ctaLink: "/projects",
 };
 
 export const skillsCardData = {
@@ -43,6 +43,56 @@ export const projectsCardData = {
     ctaText: "View Projects",
     ctaLink: "/projects",
 };
+
+export const stackGroups = [
+    { name: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind", "TanStack Query", "Zustand", "Zod"] },
+    { name: "Backend", items: ["Node.js", "Express", "FastAPI", "Laravel", "MongoDB", "MySQL"] },
+    { name: "Ship and verify", items: ["Stripe", "Authorize.Net", "Cashfree", "Playwright", "Vitest", "pytest"] },
+];
+
+export interface CaseStudyCard {
+    tag: string;
+    title: string;
+    line: string;
+    flow?: string[];
+    metric?: { label: string; value: string };
+    proof?: string;
+    wide?: boolean;
+}
+
+export const homeCaseStudies: CaseStudyCard[] = [
+    {
+        tag: "ZIBTEK · TEAM PROJECT",
+        title: "Preach Together and Ask Heaven",
+        line: "ZIP-targeted ad platform with a retrieval-augmented chatbot. I fixed lead routing, hardened the AI narration pipeline and cut mobile LCP.",
+        flow: ["ad click", "theme + ZIP", "funded donors only"],
+        wide: true,
+    },
+    { tag: "MOBILE LCP", title: "", line: "", metric: { label: "MOBILE LCP", value: "4.1s → 2.3s" } },
+    {
+        tag: "ZIBTEK · FRONTEND",
+        title: "Zack Academy",
+        line: "Moved pricing and checkout off the client. Slot reservation and booking concurrency control.",
+    },
+    {
+        tag: "ZIBTEK · FRONTEND LEAD",
+        title: "SequiDocs3",
+        line: "Tiptap document editor and sequential multi-signer signing with field-level permissions.",
+    },
+    {
+        tag: "PERSONAL",
+        title: "Crewdesk",
+        line: "Multi-tenant hiring and HR. One isolated database per company.",
+        proof: "289 API tests · 17 e2e specs",
+    },
+    {
+        tag: "PERSONAL",
+        title: "AI Media Pipeline",
+        line: "Resumable pipeline for AI video and audio. Re-runs skip finished scenes and retry only failures.",
+        flow: ["keyframes", "narration", "clips", "ffmpeg"],
+        wide: true,
+    },
+];
 
 export const skillsPageData = [
     {
