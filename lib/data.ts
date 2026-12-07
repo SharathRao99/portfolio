@@ -13,10 +13,10 @@ export const navData = {
 };
 
 export const heroData = {
-    title: "Hello, Know me better",
-    description: "Full-Stack Developer with 3+ years of experience turning business requirements into production software, from planning and architecture through to delivery. I work across React, Next.js, Node.js and Python, with depth in payment and booking systems, multi-tenant platforms with role-based access, document and e-signature workflows, and AI-integrated features.",
-    ctaText: "Know More",
-    ctaLink: "/about",
+    title: "open to opportunities · Bangalore",
+    description: "I'm Sharath. Three years shipping payments, multi-tenant access, e-signature flows and AI features with React, Next.js, Node and Python.",
+    ctaText: "View case studies",
+    ctaLink: "/projects",
 };
 
 export const skillsCardData = {
@@ -43,6 +43,57 @@ export const projectsCardData = {
     ctaText: "View Projects",
     ctaLink: "/projects",
 };
+
+export const stackGroups = [
+    { name: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind", "TanStack Query", "Zustand", "Zod"] },
+    { name: "Backend", items: ["Node.js", "Express", "FastAPI", "Laravel", "MongoDB", "MySQL"] },
+    { name: "AI-assisted dev", items: ["Claude", "Cursor", "Antigravity", "Codex"] },
+    { name: "Ship and verify", items: ["Stripe", "Authorize.Net", "Cashfree", "Playwright", "Vitest", "pytest"] },
+];
+
+export interface CaseStudyCard {
+    tag: string;
+    title: string;
+    line: string;
+    flow?: string[];
+    metric?: { label: string; value: string };
+    proof?: string;
+    wide?: boolean;
+}
+
+export const homeCaseStudies: CaseStudyCard[] = [
+    {
+        tag: "ZIBTEK · TEAM PROJECT",
+        title: "Preach Together and Ask Heaven",
+        line: "ZIP-targeted ad platform with a retrieval-augmented chatbot. I fixed lead routing, hardened the AI narration pipeline and cut mobile LCP.",
+        flow: ["ad click", "theme + ZIP", "funded donors only"],
+        wide: true,
+    },
+    { tag: "MOBILE LCP", title: "", line: "", metric: { label: "MOBILE LCP", value: "4.1s → 2.3s" } },
+    {
+        tag: "ZIBTEK · FRONTEND",
+        title: "Zack Academy",
+        line: "Moved pricing and checkout off the client. Slot reservation and booking concurrency control.",
+    },
+    {
+        tag: "ZIBTEK · FRONTEND LEAD",
+        title: "SequiDocs3",
+        line: "Tiptap document editor and sequential multi-signer signing with field-level permissions.",
+    },
+    {
+        tag: "PERSONAL",
+        title: "Crewdesk",
+        line: "Multi-tenant hiring and HR. One isolated database per company.",
+        proof: "289 API tests · 17 e2e specs",
+    },
+    {
+        tag: "PERSONAL",
+        title: "AI Media Pipeline",
+        line: "Resumable pipeline for AI video and audio. Re-runs skip finished scenes and retry only failures.",
+        flow: ["keyframes", "narration", "clips", "ffmpeg"],
+        wide: true,
+    },
+];
 
 export const skillsPageData = [
     {
@@ -87,6 +138,15 @@ export const skillsPageData = [
             { name: "Gemini", mark: "Gem", rating: 70 },
             { name: "Google Ads & GA4", mark: "GA", rating: 70 },
             { name: "PostHog", mark: "PH", rating: 70 },
+        ]
+    },
+    {
+        title: "AI-Assisted Development",
+        skillSets: [
+            { name: "Claude", mark: "Cl", rating: 88 },
+            { name: "Cursor", mark: "Cu", rating: 88 },
+            { name: "Antigravity", mark: "Ag", rating: 50 },
+            { name: "Codex", mark: "Cx", rating: 50 },
         ]
     },
     {
@@ -149,7 +209,7 @@ export interface ProjectData {
     stack: string[];
     keyContributions: string[];
     coreFeatures: string[];
-    link?: { label: string; href: string };
+    links?: { label: string; href: string }[];
 }
 
 export const projectsPageData: ProjectData[] = [
@@ -198,7 +258,7 @@ export const projectsPageData: ProjectData[] = [
     {
         title: "SequiDocs3",
         category: "Zibtek",
-        note: "Team project: frontend lead, plus backend fixes",
+        note: "Team project: frontend lead, plus backend fixes. Project since retired",
         description: "The new V3 modules of an existing, complete employee-management platform in the vein of Workday, built for an enterprise client. V3 adds employee hiring and document preparation: building documents and templates, sending them out, and collecting legally binding signatures. I owned frontend delivery, then stepped into the Laravel backend when the signing flow needed rescuing. The project has since been retired.",
         stack: ["React", "Redux", "Bootstrap", "Tiptap", "PostHog", "Laravel 12"],
         keyContributions: [
@@ -223,7 +283,10 @@ export const projectsPageData: ProjectData[] = [
         category: "Personal",
         description: "A multi-company platform that bundles two everyday jobs: Hiring, which sources developers from public GitHub data and scores them against open roles, and People, which runs employee records, leave and work from home. Every company gets its own isolated data and its own rules. It is a personal project: a FastAPI backend with a separate Next.js web app.",
         stack: ["Next.js", "TypeScript", "TanStack Query", "shadcn/ui", "FastAPI", "MongoDB", "Playwright"],
-        link: { label: "View the API on GitHub", href: "https://github.com/SharathRao99/crewdesk-api" },
+        links: [
+            { label: "Web app on GitHub", href: "https://github.com/SharathRao99/crewdesk-web" },
+            { label: "API on GitHub", href: "https://github.com/SharathRao99/crewdesk-api" },
+        ],
         keyContributions: [
             "Designed multi-tenancy with an isolated MongoDB database per company and role-based access for admin, HR, recruiter, manager and employee",
             "Built the Hiring module: resumable sourcing jobs over public GitHub data, scored by per-role YAML rules, with a role builder, candidate screening, status history and email templates",
@@ -244,6 +307,7 @@ export const projectsPageData: ProjectData[] = [
         category: "Personal",
         description: "A generic, resumable pipeline for AI video and audio generation. Long outputs are built from small scenes, so any single piece can be retried, regenerated or reviewed without redoing the rest. Describe a video in a manifest and the pipeline produces keyframes, narration and clips, then assembles the final video with ffmpeg.",
         stack: ["Python", "ffmpeg", "OpenAI", "Gemini"],
+        links: [{ label: "View on GitHub", href: "https://github.com/SharathRao99/ai-media-pipeline" }],
         keyContributions: [
             "Designed a manifest-driven architecture: a new video type is a new project folder, with no code changes",
             "Made every run resumable: progress is saved after each scene, re-runs skip finished work and retry only failures, with backoff",

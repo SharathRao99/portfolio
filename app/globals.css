@@ -2,33 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Design tokens: dark technical ----------
+   Dark is the default theme; light is a clean paper variant of the same
+   system. One accent (teal) routed through --acc-* so every old cyan/indigo
+   utility in the codebase resolves to it (see tailwind.config.ts). */
+
 :root {
-  --background: #f4f5fa;
-  --foreground: #0b0c15;
-  --muted: #4b4e63;
-  --surface: rgba(255, 255, 255, 0.6);
-  --surface-border: rgba(11, 12, 21, 0.08);
-  --glow-1: rgba(34, 211, 238, 0.22);
-  --glow-2: rgba(129, 140, 248, 0.22);
-  --glow-3: rgba(232, 121, 249, 0.16);
-  --spotlight: rgba(99, 102, 241, 0.08);
+  --background: #f6f8fa;
+  --foreground: #0b1117;
+  --muted: #475669;
+  --surface: #ffffff;
+  --surface-2: #eef2f6;
+  --surface-border: #d5dde5;
+  --on-accent: #ffffff;
+  --glow-2: rgba(180, 83, 9, 0.1);
+  --acc-300: 217 119 6;
+  --acc-400: 180 83 9;
+  --acc-500: 180 83 9;
+  --acc-600: 146 64 14;
 }
 
 .dark {
-  --background: #05060d;
-  --foreground: #eef0f8;
-  --muted: #969ab8;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-border: rgba(255, 255, 255, 0.1);
-  --glow-1: rgba(34, 211, 238, 0.14);
-  --glow-2: rgba(129, 140, 248, 0.16);
-  --glow-3: rgba(232, 121, 249, 0.1);
-  --spotlight: rgba(129, 140, 248, 0.09);
+  --background: #0b0f14;
+  --foreground: #e6edf3;
+  --muted: #93a3b5;
+  --surface: #111821;
+  --surface-2: #161f2a;
+  --surface-border: #223041;
+  --on-accent: #1a1100;
+  --glow-2: rgba(255, 176, 32, 0.09);
+  --acc-300: 255 210 110;
+  --acc-400: 255 176 32;
+  --acc-500: 255 176 32;
+  --acc-600: 245 158 11;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 7rem;
+}
+
+/* Lenis owns smooth scrolling when active; native smooth scroll would fight it */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -40,45 +63,39 @@ body {
 }
 
 ::selection {
-  background: rgba(129, 140, 248, 0.35);
+  background: rgb(var(--acc-500) / 0.3);
   color: inherit;
 }
 
-/* ---------- Premium surface primitives ---------- */
+:focus-visible {
+  outline: 2px solid rgb(var(--acc-500));
+  outline-offset: 3px;
+}
+
+/* ---------- Surface primitives (flat, bordered) ---------- */
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 
-  .glass {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.09),
-      rgba(255, 255, 255, 0.02)
-    );
-    border: 1px solid var(--surface-border);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-  }
-
+  /* legacy names kept so older components restyle without edits */
+  .glass,
   .glass-light {
     background: var(--surface);
     border: 1px solid var(--surface-border);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
   }
 
-  /* near-opaque scrim for chrome that floats over content (header) */
   .glass-strong {
-    background: color-mix(in srgb, var(--background) 82%, transparent);
+    background: color-mix(in srgb, var(--background) 88%, transparent);
     border: 1px solid var(--surface-border);
-    backdrop-filter: blur(22px) saturate(1.4);
-    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
+  /* solid accent, not a gradient */
   .text-gradient {
-    @apply bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-indigo-300 dark:to-fuchsia-300;
+    color: rgb(var(--acc-500));
   }
 
   .text-muted {
@@ -92,34 +109,86 @@ body {
     content: "";
     position: absolute;
     left: 0;
-    bottom: -2px;
+    bottom: -3px;
     height: 1px;
     width: 100%;
-    background: linear-gradient(to right, #22d3ee, #818cf8, #e879f9);
+    background: rgb(var(--acc-500));
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
   }
   .link-underline:hover::after {
     transform: scaleX(1);
     transform-origin: left;
   }
 
+  /* section labels read as code comments */
   .eyebrow {
     font-family: var(--font-geist-mono), monospace;
-    @apply text-xs font-medium uppercase tracking-[0.3em];
-    color: var(--muted);
+    @apply text-xs font-medium tracking-[0.12em];
+    color: rgb(var(--acc-500));
   }
-  /* every section label reads as a code comment */
   .eyebrow::before {
     content: "// ";
-    @apply text-indigo-500 dark:text-indigo-400;
   }
 
-  /* outlined ghost typography behind section headings */
   .text-outline {
     -webkit-text-stroke: 1.5px var(--foreground);
     color: transparent;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors duration-200;
+  }
+  .btn-primary {
+    background: rgb(var(--acc-500));
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: rgb(var(--acc-300));
+  }
+  .btn-ghost {
+    border: 1px solid var(--surface-border);
+    color: var(--foreground);
+  }
+  .btn-ghost:hover {
+    border-color: rgb(var(--acc-500));
+    color: rgb(var(--acc-500));
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    position: relative;
+    isolation: isolate;
+    @apply rounded-2xl;
+  }
+  /* soft accent spotlight that follows the cursor (position set in BackgroundAnimation) */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--sx, 50%) var(--sy, 50%),
+      rgb(var(--acc-500) / 0.11),
+      transparent 60%
+    );
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .tag {
+    font-family: var(--font-geist-mono), monospace;
+    border: 1px solid var(--surface-border);
+    color: var(--muted);
+    @apply rounded-md px-2.5 py-1 text-xs;
   }
 }
 
@@ -274,39 +343,34 @@ body {
 @keyframes enter-page {
   from {
     opacity: 0;
-    transform: translateY(24px);
-    filter: blur(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
 /* app/template.tsx — replays on every navigation because the element remounts */
 .enter-page {
-  animation: enter-page 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: enter-page 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes section-enter {
   from {
     opacity: 0;
-    transform: translateY(48px);
-    filter: blur(10px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
 /* AnimatedSection: holds its pre-entrance state until scrolled into view */
 [data-section-enter="pending"] {
   opacity: 0;
-  transform: translateY(48px);
-  filter: blur(10px);
+  transform: translateY(20px);
 }
 
 /* Sections still far below the fold are skipped entirely by the renderer.
@@ -318,7 +382,7 @@ body {
 }
 
 [data-section-enter="run"] {
-  animation: section-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: section-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--enter-delay, 0s);
 }
 
@@ -332,6 +396,82 @@ body {
 
 [data-reveal="run"] .reveal-word {
   animation: reveal-word 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0s);
+}
+
+/* Reveal.tsx: content stays visible until JS marks it "hidden" (only for
+   elements that start below the fold), so nothing is lost without JS. */
+[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-reveal-state="shown"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+/* route exit (RouteTransition.tsx) */
+#content {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+html.page-leaving #content {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* hero headline: each word rises out of a mask */
+@keyframes mask-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+.mask-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mask-word > span {
+  display: inline-block;
+  animation: mask-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0s);
+}
+
+/* flow arrows pulse in sequence while a case-study card is hovered */
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+.group:hover .flow-arrow {
+  display: inline-block;
+  animation: arrow-nudge 0.9s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+/* hero flow card: lines "execute" one after another */
+@keyframes flow-line {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.flow-line {
+  animation: flow-line 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--enter-delay, 0s);
 }
 
@@ -351,6 +491,11 @@ body {
     animation: none !important;
   }
 
+  .mask-word > span,
+  .flow-arrow,
+  html.page-leaving #content,
+  .flow-line,
+  [data-reveal-state],
   .enter-page,
   [data-reveal] .reveal-word,
   [data-section-enter] {

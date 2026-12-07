@@ -1,5 +1,12 @@
 import type { Config } from "tailwindcss";
 
+const ACCENT = {
+  300: "rgb(var(--acc-300) / <alpha-value>)",
+  400: "rgb(var(--acc-400) / <alpha-value>)",
+  500: "rgb(var(--acc-500) / <alpha-value>)",
+  600: "rgb(var(--acc-600) / <alpha-value>)",
+};
+
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -19,6 +26,13 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        accent: "rgb(var(--acc-500) / <alpha-value>)",
+        // Every legacy cyan/indigo/fuchsia/sky/blue utility resolves to the one accent.
+        cyan: ACCENT,
+        indigo: ACCENT,
+        fuchsia: ACCENT,
+        sky: ACCENT,
+        blue: ACCENT,
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui"],
@@ -78,10 +92,9 @@ const config: Config = {
         "caret-blink": "caret-blink 1.1s linear infinite",
       },
       boxShadow: {
-        "glow-sm": "0 0 24px -6px rgba(129, 140, 248, 0.45)",
-        glow: "0 0 48px -8px rgba(129, 140, 248, 0.5)",
-        "card-float":
-          "0 24px 60px -20px rgba(5, 6, 13, 0.45), 0 8px 20px -12px rgba(5, 6, 13, 0.3)",
+        "glow-sm": "0 0 0 1px rgb(var(--acc-500) / 0.35)",
+        glow: "0 0 0 1px rgb(var(--acc-500) / 0.6)",
+        "card-float": "0 12px 32px -16px rgba(0, 0, 0, 0.5)",
       },
     },
   },

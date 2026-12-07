@@ -35,44 +35,26 @@ export default function ProjectStructure({
     description,
     note,
     stack,
-    link,
+    links,
     keyContributions,
     coreFeatures,
     index = 0,
 }: ProjectStructureProps) {
     return (
-        // deck-stacking only from md up — on phones the cards are taller than
-        // the viewport, so pinning them buries content
-        <section className="mb-10 md:sticky md:mb-16" style={{ top: `calc(7rem + ${index * 1.25}rem)` }}>
+        <section className="mb-8">
             <div className="container">
-                {/* fully opaque backing so stacked cards never bleed through
-                    the one sliding over them during the sticky-deck scroll */}
-                <div className="rounded-3xl bg-background shadow-card-float">
                 <GlowCard contentClassName="p-0">
-                    {/* editor-tab window chrome */}
-                    <div className="flex items-center gap-2 border-b border-black/5 px-5 py-3.5 dark:border-white/5">
-                        <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-                        <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-                        <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-                        <span className="ml-3 truncate font-mono text-xs text-muted">
-                            {slugify(title)}.md
-                        </span>
-                        <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.25em] text-muted sm:block">
+                    <div className="flex items-center gap-3 border-b border-[var(--surface-border)] px-6 py-3.5 font-mono text-xs text-muted">
+                        <span className="text-accent">●</span>
+                        <span className="truncate">{slugify(title)}.md</span>
+                        <span className="ml-auto hidden sm:block">
                             case study {String(index + 1).padStart(2, "0")}
                         </span>
                     </div>
 
                     <div className="relative p-6 md:p-12 md:pt-10">
-                        {/* oversized ghost numeral */}
-                        <span
-                            aria-hidden
-                            className="pointer-events-none absolute -z-10 right-2 top-0 select-none text-[7rem] font-black leading-none tracking-tighter opacity-[0.06] md:text-[11rem]"
-                        >
-                            {String(index + 1).padStart(2, "0")}
-                        </span>
-
                         <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-                            <span className="text-gradient font-semibold">{category}</span>
+                            <span className="font-semibold text-accent">{category}</span>
                             {note && <span>· {note}</span>}
                         </p>
                         <RevealText
@@ -92,20 +74,25 @@ export default function ProjectStructure({
 
                         <ul className="mt-6 flex flex-wrap gap-2">
                             {stack.map((tech) => (
-                                <li key={tech} className="glass-light rounded-full px-3 py-1 font-mono text-[11px] text-muted">
+                                <li key={tech} className="tag">
                                     {tech}
                                 </li>
                             ))}
                         </ul>
-                        {link && (
-                            <a
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-5 inline-block text-sm font-semibold text-gradient underline-offset-4 hover:underline"
-                            >
-                                {link.label} ↗
-                            </a>
+                        {links && links.length > 0 && (
+                            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                                {links.map((l) => (
+                                    <a
+                                        key={l.href}
+                                        href={l.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-mono text-sm text-accent underline-offset-4 hover:underline"
+                                    >
+                                        {l.label} ↗
+                                    </a>
+                                ))}
+                            </div>
                         )}
 
                         <div className="mt-10 grid gap-10 md:grid-cols-2">
@@ -122,7 +109,6 @@ export default function ProjectStructure({
                         </div>
                     </div>
                 </GlowCard>
-                </div>
             </div>
         </section>
     );
@@ -139,8 +125,8 @@ function FeatureList({
 }) {
     return (
         <div>
-            <h3 className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em]">
-                <span className={`h-px w-8 bg-gradient-to-r ${accent}`} />
+            <h3 className="mb-5 flex items-center gap-3 font-mono text-sm font-semibold">
+                <span className="h-px w-8 bg-accent" />
                 {heading}
             </h3>
             <motion.ul
@@ -153,7 +139,7 @@ function FeatureList({
                 {items.map((item, i) => (
                     <motion.li key={i} variants={listItem} className="flex items-start gap-3">
                         <span
-                            className={`mt-[7px] h-2 w-2 shrink-0 rounded-full bg-gradient-to-r ${accent} shadow-glow-sm`}
+                            className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                         />
                         <span className="leading-relaxed text-muted">{item}</span>
                     </motion.li>

@@ -5,10 +5,13 @@ import RevealText from "@/components/motion/RevealText";
 import GhostWord from "@/components/motion/GhostWord";
 
 const paragraphOne =
-    "My journey in software development began with a fascination for creating digital solutions that make a real difference. As a Full-Stack Developer, I've spent the last 3+ years turning business requirements into production software, from planning and architecture through to delivery, across React, Next.js, Node.js and Python. I'm driven by the endless possibilities that technology offers and the rapid evolution of the development landscape.";
+    "I'm a full-stack developer with 3+ years of experience, currently at Zibtek in Bangalore. I work across React, Next.js, Node.js and Python, mostly on payments and bookings, multi-tenant platforms with role-based access, e-signature workflows and AI features.";
 
 const paragraphTwo =
-    "What excites me most about this industry is the opportunity to blend creativity with technical precision. Whether I'm designing multi-tenant platforms with role-based access, building payment and booking systems, shipping e-signature workflows, or integrating AI features, I approach each project as a chance to innovate and excel. I believe in writing code that not only works but stands the test of time, focusing on maintainability and scalability in everything I build.";
+    "I like finding the bug underneath the bug: a checkout total that lived in localStorage, or a signing flow broken by a frontend and backend contract mismatch. I fix it at the layer where it belongs, put tests around the risky parts, and on team projects I'm clear about what I own.";
+
+const paragraphThree =
+    "I use AI tools every day: Claude and Cursor for daily work, with Antigravity and Codex only occasionally. My workflow is to clarify and plan first, then implement, then verify with automated and manual testing. I review every change myself and stay accountable for what ships.";
 
 export default function AboutCard() {
     return (
@@ -18,7 +21,7 @@ export default function AboutCard() {
                 <p className="eyebrow mb-5">About me</p>
                 <RevealText
                     as="h1"
-                    text="Turning complex problems into elegant solutions."
+                    text="I fix problems at the layer where they actually live."
                     className="max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl"
                 />
 
@@ -40,6 +43,15 @@ export default function AboutCard() {
                         {paragraphTwo}
                     </motion.p>
                 </div>
+                <motion.p
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ delay: 0.2, duration: 0.7 }}
+                    className="mt-10 max-w-3xl border-l-2 border-accent pl-5 text-base leading-relaxed text-muted md:text-lg"
+                >
+                    {paragraphThree}
+                </motion.p>
             </div>
         </AnimatedSection>
     );

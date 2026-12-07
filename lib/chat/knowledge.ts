@@ -308,7 +308,7 @@ function buildChunks(): Chunk[] {
         chunks.push({
             id: `skills-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
             topic: `Skills: ${group.title}`,
-            keywords: `skill skills know knowledge proficient proficiency experience expertise stack tech technology ${group.title} ${group.title === "AI & Integrations" ? "llm llms gpt chatgpt generative genai language model ai" : ""} ${group.skillSets
+            keywords: `skill skills know knowledge proficient proficiency experience expertise stack tech technology ${group.title} ${group.title === "AI & Integrations" || group.title === "AI-Assisted Development" ? "llm llms gpt chatgpt generative genai language model ai" : ""} ${group.skillSets
                 .map((s) => s.name)
                 .join(" ")}`,
             text: `${group.title}: ${names}. Ratings are Sharath's own self-assessment out of 100.`,

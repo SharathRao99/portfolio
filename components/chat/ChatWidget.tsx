@@ -226,7 +226,7 @@ export default function ChatWidget() {
                         className={
                             sheet
                                 ? "fixed inset-x-0 z-[91] flex flex-col overflow-hidden bg-background"
-                                : "fixed bottom-24 left-4 z-[80] flex h-[min(34rem,calc(100dvh-12.5rem))] w-[min(24rem,calc(100vw-2rem))] origin-bottom-left flex-col overflow-hidden rounded-3xl border border-black/10 bg-background shadow-card-float dark:border-white/10"
+                                : "fixed bottom-24 right-4 z-[80] flex h-[min(34rem,calc(100dvh-12.5rem))] w-[min(24rem,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-black/10 bg-background shadow-card-float dark:border-white/10"
                         }
                     >
                         <div className="flex items-center gap-3 border-b border-black/5 px-5 py-4 dark:border-white/5">
@@ -260,7 +260,7 @@ export default function ChatWidget() {
                                     <p
                                         className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                                             m.role === "user"
-                                                ? "bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 text-white"
+                                                ? "bg-accent text-[var(--on-accent)]"
                                                 : "glass-light"
                                         }`}
                                     >
@@ -339,7 +339,7 @@ export default function ChatWidget() {
                                 type="submit"
                                 disabled={pending || !input.trim()}
                                 aria-label="Send question"
-                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 text-white shadow-glow-sm transition-opacity disabled:opacity-40"
+                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-[var(--on-accent)] shadow-glow-sm transition-opacity disabled:opacity-40"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
                                     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -356,7 +356,7 @@ export default function ChatWidget() {
             </AnimatePresence>
 
             {/* on phones the open sheet has its own close button, so the launcher steps aside */}
-            <div className={`fixed bottom-6 left-4 z-[80] flex flex-col items-start gap-3 ${open && sheet ? "hidden" : ""}`}>
+            <div className={`fixed bottom-6 right-4 z-[80] flex flex-col items-end gap-3 ${open && sheet ? "hidden" : ""}`}>
                 <AnimatePresence>
                     {nudge && !open && (
                         <motion.div
@@ -386,7 +386,7 @@ export default function ChatWidget() {
                     aria-expanded={open}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="group relative flex items-center gap-2.5 rounded-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 py-2.5 pl-2.5 pr-5 text-white shadow-glow transition-shadow hover:shadow-glow"
+                    className="group relative flex items-center gap-2.5 rounded-full bg-accent py-2.5 pl-2.5 pr-5 text-white shadow-glow transition-shadow hover:shadow-glow"
                 >
                     {/* a few attention pulses on load, then it settles (never loops forever) */}
                     {!open && !hasOpened && (
@@ -408,7 +408,7 @@ export default function ChatWidget() {
                             </svg>
                         )}
                         {!open && (
-                            <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400" />
+                            <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-accent" />
                         )}
                     </span>
                     <span className="text-sm font-semibold tracking-tight">

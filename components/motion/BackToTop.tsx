@@ -29,7 +29,7 @@ export default function BackToTop() {
                     whileTap={{ scale: 0.92 }}
                     onClick={scrollToTop}
                     aria-label="Back to top"
-                    className="glass-strong fixed bottom-6 right-6 z-[85] flex h-12 w-12 items-center justify-center rounded-full shadow-card-float"
+                    className="glass-strong fixed bottom-6 left-6 z-[85] flex h-12 w-12 items-center justify-center rounded-full shadow-card-float"
                 >
                     <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90">
                         <motion.circle
@@ -45,8 +45,8 @@ export default function BackToTop() {
                         />
                         <defs>
                             <linearGradient id="btt-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#22d3ee" />
-                                <stop offset="100%" stopColor="#e879f9" />
+                                <stop offset="0%" stopColor="rgb(var(--acc-500))" />
+                                <stop offset="100%" stopColor="rgb(var(--acc-500))" />
                             </linearGradient>
                         </defs>
                     </svg>

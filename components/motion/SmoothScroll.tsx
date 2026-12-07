@@ -11,6 +11,12 @@ export function scrollToTop() {
     else window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/** Jump to the top with no animation (used on route changes). */
+export function scrollToTopImmediate() {
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+}
+
 export function scrollToTarget(selector: string) {
     if (lenis) lenis.scrollTo(selector, { duration: 1.2, offset: -96 });
     else document.querySelector(selector)?.scrollIntoView({ behavior: "smooth" });

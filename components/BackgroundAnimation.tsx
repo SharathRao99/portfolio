@@ -1,136 +1,80 @@
 "use client";
+import { useEffect, useRef } from "react";
 
-import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useTheme } from "next-themes";
-
-// WebGL layer is heavy — load it lazily, client-only
-const ParticleField = dynamic(() => import("./three/ParticleField"), { ssr: false });
-
-// 2× the gradient's 600px radius, so the baked box covers the full falloff
-const SPOTLIGHT_SIZE = 1200;
+const DOTS = "radial-gradient(circle, var(--dot, var(--surface-border)) 1px, transparent 1px)";
 
 /**
- * Ambient background system, layered back-to-front:
- *  1. aurora blobs drifting on pure CSS keyframes (GPU compositing only)
- *  2. WebGL particle nebula + wireframe with cursor parallax (desktop only,
- *     skipped for prefers-reduced-motion)
- *  3. faint structural grid, radially masked
- *  4. ONE spring-smoothed spotlight following the cursor
+ * Backdrop: a faint dot grid plus a second, accent-coloured copy of the same
+ * grid that is only visible in a soft circle around the cursor. The pointer
+ * position is written straight to CSS variables (no React state), throttled
+ * to one update per frame (it also positions the spotlight inside hovered
+ * `.card` elements), and skipped on touch and reduced-motion.
  */
 export default function BackgroundAnimation() {
-    const { resolvedTheme } = useTheme();
-    const [showWebGL, setShowWebGL] = useState(false);
-
-    const mouseX = useMotionValue(-600);
-    const mouseY = useMotionValue(-600);
-    const springX = useSpring(mouseX, { damping: 40, stiffness: 120, mass: 0.8 });
-    const springY = useSpring(mouseY, { damping: 40, stiffness: 120, mass: 0.8 });
+    const lit = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const handleMove = (e: MouseEvent) => {
-            mouseX.set(e.clientX);
-            mouseY.set(e.clientY);
+        const el = lit.current;
+        if (!el) return;
+        if (!window.matchMedia("(hover: hover)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        let raf = 0;
+        let x = 0;
+        let y = 0;
+        let card: Element | null = null;
+        const move = (e: PointerEvent) => {
+            x = e.clientX;
+            y = e.clientY;
+            card = (e.target as Element | null)?.closest?.(".card") ?? null;
+            if (raf) return;
+            raf = requestAnimationFrame(() => {
+                raf = 0;
+                el.style.setProperty("--mx", `${x}px`);
+                el.style.setProperty("--my", `${y}px`);
+                el.style.opacity = "1";
+                if (card) {
+                    const r = card.getBoundingClientRect();
+                    (card as HTMLElement).style.setProperty("--sx", `${x - r.left}px`);
+                    (card as HTMLElement).style.setProperty("--sy", `${y - r.top}px`);
+                }
+            });
         };
-        window.addEventListener("mousemove", handleMove, { passive: true });
-        return () => window.removeEventListener("mousemove", handleMove);
-    }, [mouseX, mouseY]);
-
-    useEffect(() => {
-        const wide = window.matchMedia("(min-width: 768px)");
-        const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const eligible = () => wide.matches && !still.matches;
-
-        // three.js is ~215KB gzipped and its first draw walls the main thread.
-        // It is pure decoration, so it waits for an idle moment after load
-        // rather than competing with the hero for the critical path — the
-        // aurora layer carries the look until it arrives. Once that gate has
-        // opened, media-query changes take effect immediately as before.
-        let idleId = 0;
-        let cancelled = false;
-        let opened = false;
-
-        const update = () => opened && setShowWebGL(eligible());
-
-        const open = () => {
-            if (cancelled) return;
-            const schedule =
-                window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
-            idleId = schedule(
-                () => {
-                    if (cancelled) return;
-                    opened = true;
-                    update();
-                },
-                { timeout: 2000 }
-            ) as unknown as number;
-        };
-
-        if (document.readyState === "complete") open();
-        else window.addEventListener("load", open, { once: true });
-
-        wide.addEventListener("change", update);
-        still.addEventListener("change", update);
+        window.addEventListener("pointermove", move, { passive: true });
         return () => {
-            cancelled = true;
-            window.cancelIdleCallback?.(idleId);
-            window.removeEventListener("load", open);
-            wide.removeEventListener("change", update);
-            still.removeEventListener("change", update);
+            window.removeEventListener("pointermove", move);
+            cancelAnimationFrame(raf);
         };
     }, []);
 
-    // The spotlight used to be a full-viewport element whose `background`
-    // gradient was rewritten on every spring frame, which repaints the whole
-    // viewport per frame while the cursor moves. Same gradient, but baked
-    // once into a fixed 1200px box that is only translated — transform-only,
-    // so it stays on the compositor.
-    const spotX = useTransform(springX, (v) => v - SPOTLIGHT_SIZE / 2);
-    const spotY = useTransform(springY, (v) => v - SPOTLIGHT_SIZE / 2);
-
     return (
-        <div aria-hidden className="noise fixed inset-0 -z-50 overflow-hidden">
-            {/* aurora blobs */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
             <div
-                className="absolute -top-[20%] left-[8%] h-[55vmax] w-[55vmax] rounded-full blur-[90px] animate-aurora-drift will-change-transform"
-                style={{ background: "radial-gradient(circle at center, var(--glow-1), transparent 60%)" }}
-            />
-            <div
-                className="absolute -bottom-[25%] -right-[10%] h-[60vmax] w-[60vmax] rounded-full blur-[100px] animate-aurora-drift-alt will-change-transform"
-                style={{ background: "radial-gradient(circle at center, var(--glow-2), transparent 60%)" }}
-            />
-            <div
-                className="absolute top-[30%] right-[25%] h-[38vmax] w-[38vmax] rounded-full blur-[80px] animate-aurora-drift will-change-transform [animation-delay:-12s]"
-                style={{ background: "radial-gradient(circle at center, var(--glow-3), transparent 60%)" }}
-            />
-
-            {/* WebGL depth layer */}
-            {showWebGL && <ParticleField isDark={resolvedTheme !== "light"} />}
-
-            {/* structural grid, radially masked so it stays quiet */}
-            <div
-                className="absolute inset-0 opacity-[0.35] dark:opacity-[0.22]"
+                className="absolute inset-0 opacity-60"
                 style={{
-                    backgroundImage:
-                        "linear-gradient(to right, var(--surface-border) 1px, transparent 1px), linear-gradient(to bottom, var(--surface-border) 1px, transparent 1px)",
-                    backgroundSize: "72px 72px",
-                    maskImage: "radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%)",
-                    WebkitMaskImage: "radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%)",
+                    backgroundImage: DOTS,
+                    backgroundSize: "28px 28px",
+                    maskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%)",
+                    WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%)",
                 }}
             />
-
-            {/* cursor spotlight */}
-            <motion.div
-                className="absolute left-0 top-0 will-change-transform"
-                style={{
-                    x: spotX,
-                    y: spotY,
-                    width: SPOTLIGHT_SIZE,
-                    height: SPOTLIGHT_SIZE,
-                    background:
-                        "radial-gradient(circle 600px at center, var(--spotlight), transparent 70%)",
-                }}
+            <div
+                ref={lit}
+                className="absolute inset-0 opacity-0 transition-opacity duration-500"
+                style={
+                    {
+                        "--dot": "rgb(var(--acc-500) / 0.55)",
+                        backgroundImage: DOTS,
+                        backgroundSize: "28px 28px",
+                        maskImage: "radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 70%)",
+                        WebkitMaskImage:
+                            "radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 70%)",
+                    } as React.CSSProperties
+                }
+            />
+            <div
+                className="absolute inset-x-0 top-0 h-[420px]"
+                style={{ background: "radial-gradient(ellipse 50% 100% at 50% 0%, var(--glow-2), transparent 70%)" }}
             />
         </div>
     );
