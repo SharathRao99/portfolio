@@ -209,7 +209,7 @@ export interface ProjectData {
     stack: string[];
     keyContributions: string[];
     coreFeatures: string[];
-    link?: { label: string; href: string };
+    links?: { label: string; href: string }[];
 }
 
 export const projectsPageData: ProjectData[] = [
@@ -283,7 +283,10 @@ export const projectsPageData: ProjectData[] = [
         category: "Personal",
         description: "A multi-company platform that bundles two everyday jobs: Hiring, which sources developers from public GitHub data and scores them against open roles, and People, which runs employee records, leave and work from home. Every company gets its own isolated data and its own rules. It is a personal project: a FastAPI backend with a separate Next.js web app.",
         stack: ["Next.js", "TypeScript", "TanStack Query", "shadcn/ui", "FastAPI", "MongoDB", "Playwright"],
-        link: { label: "View the API on GitHub", href: "https://github.com/SharathRao99/crewdesk-api" },
+        links: [
+            { label: "Web app on GitHub", href: "https://github.com/SharathRao99/crewdesk-web" },
+            { label: "API on GitHub", href: "https://github.com/SharathRao99/crewdesk-api" },
+        ],
         keyContributions: [
             "Designed multi-tenancy with an isolated MongoDB database per company and role-based access for admin, HR, recruiter, manager and employee",
             "Built the Hiring module: resumable sourcing jobs over public GitHub data, scored by per-role YAML rules, with a role builder, candidate screening, status history and email templates",
@@ -304,6 +307,7 @@ export const projectsPageData: ProjectData[] = [
         category: "Personal",
         description: "A generic, resumable pipeline for AI video and audio generation. Long outputs are built from small scenes, so any single piece can be retried, regenerated or reviewed without redoing the rest. Describe a video in a manifest and the pipeline produces keyframes, narration and clips, then assembles the final video with ffmpeg.",
         stack: ["Python", "ffmpeg", "OpenAI", "Gemini"],
+        links: [{ label: "View on GitHub", href: "https://github.com/SharathRao99/ai-media-pipeline" }],
         keyContributions: [
             "Designed a manifest-driven architecture: a new video type is a new project folder, with no code changes",
             "Made every run resumable: progress is saved after each scene, re-runs skip finished work and retry only failures, with backoff",

@@ -35,7 +35,7 @@ export default function ProjectStructure({
     description,
     note,
     stack,
-    link,
+    links,
     keyContributions,
     coreFeatures,
     index = 0,
@@ -79,15 +79,20 @@ export default function ProjectStructure({
                                 </li>
                             ))}
                         </ul>
-                        {link && (
-                            <a
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-5 inline-block font-mono text-sm text-accent underline-offset-4 hover:underline"
-                            >
-                                {link.label} ↗
-                            </a>
+                        {links && links.length > 0 && (
+                            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                                {links.map((l) => (
+                                    <a
+                                        key={l.href}
+                                        href={l.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-mono text-sm text-accent underline-offset-4 hover:underline"
+                                    >
+                                        {l.label} ↗
+                                    </a>
+                                ))}
+                            </div>
                         )}
 
                         <div className="mt-10 grid gap-10 md:grid-cols-2">
