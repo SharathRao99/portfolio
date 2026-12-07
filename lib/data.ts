@@ -47,6 +47,7 @@ export const projectsCardData = {
 export const stackGroups = [
     { name: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind", "TanStack Query", "Zustand", "Zod"] },
     { name: "Backend", items: ["Node.js", "Express", "FastAPI", "Laravel", "MongoDB", "MySQL"] },
+    { name: "AI-assisted dev", items: ["Claude", "Cursor", "Antigravity", "Codex"] },
     { name: "Ship and verify", items: ["Stripe", "Authorize.Net", "Cashfree", "Playwright", "Vitest", "pytest"] },
 ];
 
@@ -137,6 +138,15 @@ export const skillsPageData = [
             { name: "Gemini", mark: "Gem", rating: 70 },
             { name: "Google Ads & GA4", mark: "GA", rating: 70 },
             { name: "PostHog", mark: "PH", rating: 70 },
+        ]
+    },
+    {
+        title: "AI-Assisted Development",
+        skillSets: [
+            { name: "Claude", mark: "Cl", rating: 88 },
+            { name: "Cursor", mark: "Cu", rating: 88 },
+            { name: "Antigravity", mark: "Ag", rating: 50 },
+            { name: "Codex", mark: "Cx", rating: 50 },
         ]
     },
     {

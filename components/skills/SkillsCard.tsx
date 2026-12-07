@@ -12,7 +12,7 @@ export default function SkillsCard() {
                     full skills →
                 </Link>
             </div></Reveal>
-            <div className="grid gap-10 md:grid-cols-3">
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
                 {stackGroups.map((g, gi) => (
                     <Reveal key={g.name} delay={gi * 0.1} className="border-t border-[var(--surface-border)] pt-5">
                         <h3 className="mb-4 font-semibold">{g.name}</h3>

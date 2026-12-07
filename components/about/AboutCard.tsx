@@ -10,6 +10,9 @@ const paragraphOne =
 const paragraphTwo =
     "I like finding the bug underneath the bug: a checkout total that lived in localStorage, or a signing flow broken by a frontend and backend contract mismatch. I fix it at the layer where it belongs, put tests around the risky parts, and on team projects I'm clear about what I own.";
 
+const paragraphThree =
+    "I use AI tools every day: Claude and Cursor for daily work, with Antigravity and Codex only occasionally. My workflow is to clarify and plan first, then implement, then verify with automated and manual testing. I review every change myself and stay accountable for what ships.";
+
 export default function AboutCard() {
     return (
         <AnimatedSection className="relative py-10 md:py-16">
@@ -40,6 +43,15 @@ export default function AboutCard() {
                         {paragraphTwo}
                     </motion.p>
                 </div>
+                <motion.p
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ delay: 0.2, duration: 0.7 }}
+                    className="mt-10 max-w-3xl border-l-2 border-accent pl-5 text-base leading-relaxed text-muted md:text-lg"
+                >
+                    {paragraphThree}
+                </motion.p>
             </div>
         </AnimatedSection>
     );
