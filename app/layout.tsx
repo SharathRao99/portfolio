@@ -9,6 +9,7 @@ import Footer from "../components/Footer";
 import BackgroundAnimation from "../components/BackgroundAnimation";
 import ScrollProgress from "../components/motion/ScrollProgress";
 import SmoothScroll from "../components/motion/SmoothScroll";
+import RouteTransition from "../components/motion/RouteTransition";
 import BackToTop from "../components/motion/BackToTop";
 import ChatWidget from "../components/chat/ChatWidget";
 import CommandPalette from "../components/CommandPalette";
@@ -146,6 +147,7 @@ export default function RootLayout({
         <Providers>
           <BackgroundAnimation />
           <SmoothScroll />
+          <RouteTransition />
           <CommandPalette />
           <WebMCPTools />
           <ScrollProgress />

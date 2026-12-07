@@ -7,7 +7,8 @@ const DOTS = "radial-gradient(circle, var(--dot, var(--surface-border)) 1px, tra
  * Backdrop: a faint dot grid plus a second, accent-coloured copy of the same
  * grid that is only visible in a soft circle around the cursor. The pointer
  * position is written straight to CSS variables (no React state), throttled
- * to one update per frame, and skipped on touch and reduced-motion.
+ * to one update per frame (it also positions the spotlight inside hovered
+ * `.card` elements), and skipped on touch and reduced-motion.
  */
 export default function BackgroundAnimation() {
     const lit = useRef<HTMLDivElement>(null);
@@ -21,15 +22,22 @@ export default function BackgroundAnimation() {
         let raf = 0;
         let x = 0;
         let y = 0;
+        let card: Element | null = null;
         const move = (e: PointerEvent) => {
             x = e.clientX;
             y = e.clientY;
+            card = (e.target as Element | null)?.closest?.(".card") ?? null;
             if (raf) return;
             raf = requestAnimationFrame(() => {
                 raf = 0;
                 el.style.setProperty("--mx", `${x}px`);
                 el.style.setProperty("--my", `${y}px`);
                 el.style.opacity = "1";
+                if (card) {
+                    const r = card.getBoundingClientRect();
+                    (card as HTMLElement).style.setProperty("--sx", `${x - r.left}px`);
+                    (card as HTMLElement).style.setProperty("--sy", `${y - r.top}px`);
+                }
             });
         };
         window.addEventListener("pointermove", move, { passive: true });

@@ -1,5 +1,9 @@
 import Link from "next/link";
+import MouseTilt from "@/components/motion/MouseTilt";
+import ScrollFade from "@/components/motion/ScrollFade";
 import { heroData, personalInfo, navData } from "@/lib/data";
+
+const HEADLINE = "Full-stack systems, built to hold up in production.".split(" ");
 
 const FLOW = [
     ["client", "request slot"],
@@ -12,6 +16,7 @@ const FLOW = [
 export default function Hero() {
     return (
         <section className="container relative flex min-h-[calc(100dvh-9rem)] items-center py-10">
+            <ScrollFade className="w-full">
             <div className="grid w-full items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
                 <div className="min-w-0">
                     <p className="enter-rise mb-6 flex items-center gap-2 font-mono text-sm text-accent">
@@ -19,7 +24,15 @@ export default function Hero() {
                         {heroData.title}
                     </p>
                     <h1 className="text-balance text-5xl font-bold leading-[1.04] tracking-tight md:text-7xl">
-                        Full-stack systems, built to hold up in production.
+                        {HEADLINE.map((word, i) => (
+                            <span key={i}>
+                                <span className="mask-word">
+                                    <span style={{ "--enter-delay": `${0.05 + i * 0.07}s` } as React.CSSProperties}>
+                                        {word}
+                                    </span>
+                                </span>{" "}
+                            </span>
+                        ))}
                     </h1>
                     <p className="enter-rise mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl" style={{ "--enter-delay": "0.25s" } as React.CSSProperties}>
                         {heroData.description}
@@ -35,7 +48,8 @@ export default function Hero() {
                     </div>
                 </div>
 
-                <div className="card enter-pop min-w-0 p-6 font-mono text-sm leading-8 text-muted md:p-7">
+                <MouseTilt className="min-w-0" maxTilt={5}>
+                <div className="card enter-pop h-full min-w-0 p-6 font-mono text-sm leading-8 text-muted md:p-7">
                     <p className="mb-3 flex items-center justify-between text-xs">
                         <span>checkout.flow</span>
                         <span className="text-accent">ok</span>
@@ -57,7 +71,9 @@ export default function Hero() {
                         <span aria-hidden className="ml-1 inline-block h-4 w-[7px] translate-y-[3px] bg-accent animate-caret-blink" />
                     </p>
                 </div>
+                </MouseTilt>
             </div>
+            </ScrollFade>
         </section>
     );
 }

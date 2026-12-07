@@ -19,10 +19,15 @@ export default function Header() {
   const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const { scrollY } = useScroll()
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     setScrolled(latest > 24)
+    // tuck away while reading downwards, return on any upward scroll
+    const prev = scrollY.getPrevious() ?? 0
+    if (latest > prev && latest > 320) setHidden(true)
+    else if (latest < prev) setHidden(false)
   })
 
   // Lock page scroll while the menu is open. Lock <html> as well as <body>
@@ -48,8 +53,8 @@ export default function Header() {
     <>
       <motion.header
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.1 }}
+        animate={{ y: hidden && !isMenuOpen ? -110 : 0, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 220, damping: 28 }}
         className="fixed inset-x-0 top-0 z-[87] flex justify-center px-4 pt-4"
       >
         <div
@@ -75,6 +80,13 @@ export default function Header() {
                   }`}
                 >
                   <span className="relative z-10">/{link.label.toLowerCase()}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-x-3.5 bottom-0.5 h-px bg-accent"
+                    />
+                  )}
                 </Link>
               )
             })}

@@ -148,7 +148,28 @@ body {
   .card {
     background: var(--surface);
     border: 1px solid var(--surface-border);
+    position: relative;
+    isolation: isolate;
     @apply rounded-2xl;
+  }
+  /* soft accent spotlight that follows the cursor (position set in BackgroundAnimation) */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--sx, 50%) var(--sy, 50%),
+      rgb(var(--acc-500) / 0.11),
+      transparent 60%
+    );
+  }
+  .card:hover::before {
+    opacity: 1;
   }
 
   .tag {
@@ -379,6 +400,53 @@ body {
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
 }
 
+/* route exit (RouteTransition.tsx) */
+#content {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+html.page-leaving #content {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* hero headline: each word rises out of a mask */
+@keyframes mask-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+.mask-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mask-word > span {
+  display: inline-block;
+  animation: mask-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0s);
+}
+
+/* flow arrows pulse in sequence while a case-study card is hovered */
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+.group:hover .flow-arrow {
+  display: inline-block;
+  animation: arrow-nudge 0.9s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
 /* hero flow card: lines "execute" one after another */
 @keyframes flow-line {
   from {
@@ -411,6 +479,9 @@ body {
     animation: none !important;
   }
 
+  .mask-word > span,
+  .flow-arrow,
+  html.page-leaving #content,
   .flow-line,
   [data-reveal-state],
   .enter-page,

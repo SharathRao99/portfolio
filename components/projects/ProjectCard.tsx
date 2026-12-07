@@ -61,7 +61,7 @@ export default function ProjectCard() {
                                                 {step}
                                             </span>
                                             {j < c.flow!.length - 1 && (
-                                                <span aria-hidden className="text-accent">→</span>
+                                                <span aria-hidden className="flow-arrow text-accent" style={{ "--d": `${j * 90}ms` } as React.CSSProperties}>→</span>
                                             )}
                                         </span>
                                     ))}
