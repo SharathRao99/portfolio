@@ -1,5 +1,8 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { scrollToTopImmediate } from "@/components/motion/SmoothScroll";
+
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { usePathname, useRouter } from "next/navigation";
 
 /**
@@ -13,9 +16,23 @@ export default function RouteTransition() {
     const router = useRouter();
     const pathname = usePathname();
 
-    useEffect(() => {
+    const first = useRef(true);
+
+    // Every route change starts at the top (forward, back and forward again).
+    // Done before paint so the new page never shows at the old scroll offset.
+    useIsoLayoutEffect(() => {
         document.documentElement.classList.remove("page-leaving");
+        if (first.current) {
+            first.current = false;
+            return;
+        }
+        if (!window.location.hash) scrollToTopImmediate();
     }, [pathname]);
+
+    useEffect(() => {
+        // we own scroll position; the browser's restoration fights Lenis
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    }, []);
 
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
