@@ -15,7 +15,7 @@ import ChatWidget from "../components/chat/ChatWidget";
 import CommandPalette from "../components/CommandPalette";
 import WebMCPTools from "../components/WebMCPTools";
 import { personalInfo } from "../lib/data";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 
 // woff2 subsets of the same variable fonts (wght 100–900 intact), trimmed to
@@ -47,16 +47,6 @@ export const metadata: Metadata = {
     template: "%s | Sharath B C",
   },
   description: "Full-Stack Developer with 3+ years of experience building production software with React, Next.js, Node.js and Python: payment and booking systems, multi-tenant platforms, e-signature workflows and AI-integrated features.",
-  keywords: [
-    "Sharath B C",
-    "Full Stack Developer",
-    "Web Developer",
-    "React Developer",
-    "Next.js Developer",
-    "Mobile App Developer",
-    "Portfolio",
-    "Software Engineer",
-  ],
   authors: [{ name: "Sharath B C" }],
   creator: "Sharath B C",
   alternates: {
@@ -68,7 +58,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "Sharath B C | Full Stack Developer",
     description: "Full-stack developer in Bangalore. Payments, multi-tenant platforms, e-signature flows and AI features with React, Next.js, Node and Python.",
-    siteName: "Sharath B C Portfolio",
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
@@ -102,12 +92,24 @@ const jsonLd = {
       jobTitle: "Full Stack Developer",
       email: personalInfo.email,
       url: SITE_URL,
-      sameAs: ["https://www.linkedin.com/in/sharath-b-c-45ba01203"],
+      image: `${SITE_URL}/opengraph-image`,
+      worksFor: { "@type": "Organization", name: "Zibtek" },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bengaluru",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/sharath-b-c-45ba01203",
+        "https://github.com/SharathRao99",
+      ],
       knowsAbout: [
         "React.js",
         "Next.js",
         "Node.js",
         "TypeScript",
+        "Python",
         "React Native",
         "MySQL",
         "MongoDB",
@@ -118,9 +120,9 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "Sharath B C Portfolio",
+      name: SITE_NAME,
       description:
-        "Portfolio of Sharath B C, a Full-Stack Developer building scalable web and mobile applications.",
+        "Portfolio of Sharath B C, a full-stack developer in Bangalore: case studies in payments, multi-tenant platforms, e-signature flows and AI features.",
       publisher: { "@id": `${SITE_URL}/#person` },
     },
   ],

@@ -2,16 +2,14 @@ import WorkPlaceCard from "@/components/about/WorkPlaceCard";
 import AboutCard from "@/components/about/AboutCard";
 import EducationCard from "@/components/about/EducationCard";
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'About Me',
+    path: '/about',
     description: 'Sharath B C, full-stack developer at Zibtek in Bangalore: work history, education and how I work.',
-    alternates: { canonical: '/about' },
-    openGraph: {
-        title: 'About Me | Sharath B C',
-        description: 'Discover my journey, experience, and education as a Full Stack Developer.',
-    },
-};
+    socialTitle: 'About Me | Sharath B C',
+});
 
 export default function About() {
     return (

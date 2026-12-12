@@ -1,16 +1,14 @@
 import SkillsHero from "@/components/skills/Hero";
 import SkillsStructure from "@/components/skills/SkillStructure";
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Skills',
-    description: 'Expertise in modern web technologies including React.js, Next.js, Node.js, TypeScript, and cloud services.',
-    alternates: { canonical: '/skills' },
-    openGraph: {
-        title: 'Skills & Expertise | Sharath B C',
-        description: 'See my technical skills stack, from frontend frameworks to backend systems and databases.',
-    },
-};
+    path: '/skills',
+    description: 'The stack Sharath B C works in: React, Next.js, Node.js, TypeScript and Python, plus state management, AI integrations, testing, databases and AWS.',
+    socialTitle: 'Skills | Sharath B C',
+});
 
 import { skillsPageData } from "@/lib/data";
 
