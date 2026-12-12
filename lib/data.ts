@@ -14,7 +14,7 @@ export const navData = {
 
 export const heroData = {
     title: "open to opportunities · Bangalore",
-    description: "I'm Sharath. Three years shipping payments, multi-tenant access, e-signature flows and AI features with React, Next.js, Node and Python.",
+    description: "I'm Sharath B C. Three years shipping payments, multi-tenant access, e-signature flows and AI features with React, Next.js, Node and Python.",
     ctaText: "View case studies",
     ctaLink: "/projects",
 };
