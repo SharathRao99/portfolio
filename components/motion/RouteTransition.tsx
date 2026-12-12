@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { scrollToTopImmediate } from "@/components/motion/SmoothScroll";
+import { scrollToTargetImmediate, scrollToTopImmediate } from "@/components/motion/SmoothScroll";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { usePathname, useRouter } from "next/navigation";
@@ -26,7 +26,17 @@ export default function RouteTransition() {
             first.current = false;
             return;
         }
-        if (!window.location.hash) scrollToTopImmediate();
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) {
+            scrollToTopImmediate();
+            return;
+        }
+        // a link such as /projects#zack-academy opens on that case study
+        const raf = requestAnimationFrame(() => {
+            const el = document.getElementById(id);
+            if (el) scrollToTargetImmediate(el);
+        });
+        return () => cancelAnimationFrame(raf);
     }, [pathname]);
 
     useEffect(() => {

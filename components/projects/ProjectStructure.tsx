@@ -2,10 +2,9 @@
 import { motion, type Variants } from "framer-motion";
 import RevealText from "@/components/motion/RevealText";
 import GlowCard from "@/components/motion/GlowCard";
+import ProjectFlow from "@/components/projects/ProjectFlow";
 import type { ProjectData } from "@/lib/data";
-
-const slugify = (text: string) =>
-    text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+import { slugify } from "@/lib/slug";
 
 interface ProjectStructureProps extends ProjectData {
     index?: number;
@@ -26,8 +25,8 @@ const listItem: Variants = {
 };
 
 /**
- * Each project renders as a sticky panel: it pins below the header and
- * the next project slides over it, so scrolling reads as a stacked deck.
+ * One case study. The section id is the project's slug, so the home page
+ * cards can link straight to it (/projects#zack-academy).
  */
 export default function ProjectStructure({
     title,
@@ -36,12 +35,13 @@ export default function ProjectStructure({
     note,
     stack,
     links,
+    flow,
     keyContributions,
     coreFeatures,
     index = 0,
 }: ProjectStructureProps) {
     return (
-        <section className="mb-8">
+        <section id={slugify(title)} className="mb-8 scroll-mt-28">
             <div className="container">
                 <GlowCard contentClassName="p-0">
                     <div className="flex items-center gap-3 border-b border-[var(--surface-border)] px-6 py-3.5 font-mono text-xs text-muted">
@@ -62,38 +62,47 @@ export default function ProjectStructure({
                             text={title}
                             className="text-3xl font-bold tracking-tight md:text-5xl"
                         />
-                        <motion.p
-                            initial={{ opacity: 0, y: 16 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.5 }}
-                            transition={{ delay: 0.2, duration: 0.6 }}
-                            className="mt-6 max-w-3xl leading-relaxed text-muted"
-                        >
-                            {description}
-                        </motion.p>
+                        <div className={flow ? "grid items-start gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12" : ""}>
+                            <div className="min-w-0">
+                                <motion.p
+                                    initial={{ opacity: 0, y: 16 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.5 }}
+                                    transition={{ delay: 0.2, duration: 0.6 }}
+                                    className="mt-6 max-w-3xl leading-relaxed text-muted"
+                                >
+                                    {description}
+                                </motion.p>
 
-                        <ul className="mt-6 flex flex-wrap gap-2">
-                            {stack.map((tech) => (
-                                <li key={tech} className="tag">
-                                    {tech}
-                                </li>
-                            ))}
-                        </ul>
-                        {links && links.length > 0 && (
-                            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-                                {links.map((l) => (
-                                    <a
-                                        key={l.href}
-                                        href={l.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="font-mono text-sm text-accent underline-offset-4 hover:underline"
-                                    >
-                                        {l.label} ↗
-                                    </a>
-                                ))}
+                                <ul className="mt-6 flex flex-wrap gap-2">
+                                    {stack.map((tech) => (
+                                        <li key={tech} className="tag">
+                                            {tech}
+                                        </li>
+                                    ))}
+                                </ul>
+                                {links && links.length > 0 && (
+                                    <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                                        {links.map((l) => (
+                                            <a
+                                                key={l.href}
+                                                href={l.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="font-mono text-sm text-accent underline-offset-4 hover:underline"
+                                            >
+                                                {l.label} ↗
+                                            </a>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
-                        )}
+                            {flow && (
+                                <div className="mt-2 min-w-0 lg:mt-6">
+                                    <ProjectFlow flow={flow} />
+                                </div>
+                            )}
+                        </div>
 
                         <div className="mt-10 grid gap-10 md:grid-cols-2">
                             <FeatureList

@@ -90,14 +90,36 @@ export default function ChatWidget() {
         if (sheet) listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
     }, [sheet?.height]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    // one friendly nudge per browser session, a few seconds after load; never again once dismissed or used
+    // one friendly nudge per browser session, a few seconds after load; never again once dismissed or used.
+    // On phones the bubble would sit on top of the hero's flow card, so there it waits until the visitor
+    // has scrolled past most of the first screen.
     useEffect(() => {
         if (sessionStorage.getItem("chat-nudged") === "1") return;
-        const show = setTimeout(() => {
-            setNudge(true);
-            sessionStorage.setItem("chat-nudged", "1");
-        }, 5000);
-        const hide = setTimeout(() => setNudge(false), 11000);
+        const narrow = window.matchMedia("(max-width: 767px)").matches;
+        let show: ReturnType<typeof setTimeout> | undefined;
+        let hide: ReturnType<typeof setTimeout> | undefined;
+        const start = () => {
+            show = setTimeout(() => {
+                setNudge(true);
+                sessionStorage.setItem("chat-nudged", "1");
+                hide = setTimeout(() => setNudge(false), 6000);
+            }, narrow ? 600 : 5000);
+        };
+        if (!narrow) {
+            start();
+        } else {
+            const onScroll = () => {
+                if (window.scrollY < window.innerHeight * 0.8) return;
+                window.removeEventListener("scroll", onScroll);
+                start();
+            };
+            window.addEventListener("scroll", onScroll, { passive: true });
+            return () => {
+                window.removeEventListener("scroll", onScroll);
+                clearTimeout(show);
+                clearTimeout(hide);
+            };
+        }
         return () => {
             clearTimeout(show);
             clearTimeout(hide);
@@ -386,7 +408,7 @@ export default function ChatWidget() {
                     aria-expanded={open}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="group relative flex items-center gap-2.5 rounded-full bg-accent py-2.5 pl-2.5 pr-5 text-white shadow-glow transition-shadow hover:shadow-glow"
+                    className="group relative flex items-center gap-2.5 rounded-full bg-accent py-2.5 pl-2.5 pr-5 text-[var(--on-accent)] shadow-glow transition-shadow hover:shadow-glow"
                 >
                     {/* a few attention pulses on load, then it settles (never loops forever) */}
                     {!open && !hasOpened && (

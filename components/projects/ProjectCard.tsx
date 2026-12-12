@@ -39,7 +39,7 @@ export default function ProjectCard() {
                             }`}
                         >
                         <Link
-                            href="/projects"
+                            href={c.slug ? `/projects#${c.slug}` : projectsCardData.ctaLink}
                             className="card group block h-full p-8 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/60"
                         >
                             <p className="mb-3 font-mono text-xs text-muted">{c.tag}</p>

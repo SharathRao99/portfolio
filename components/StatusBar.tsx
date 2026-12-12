@@ -22,6 +22,8 @@ export default function StatusBar() {
                     minute: "2-digit",
                     second: "2-digit",
                     hour12: false,
+                    // the label says IST, so show Bangalore time, not the visitor's
+                    timeZone: "Asia/Kolkata",
                 })
             );
         tick();
