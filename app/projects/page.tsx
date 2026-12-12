@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     alternates: { canonical: '/projects' },
     openGraph: {
         title: 'Projects | Sharath B C',
-        description: 'Check out my latest work in Full Stack Development, featuring React, Next.js, and Node.js projects.',
+        description: 'Case studies in payments, bookings, e-signature flows and AI features, plus personal projects.',
     },
 };
 

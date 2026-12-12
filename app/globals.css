@@ -4,7 +4,7 @@
 
 /* ---------- Design tokens: dark technical ----------
    Dark is the default theme; light is a clean paper variant of the same
-   system. One accent (teal) routed through --acc-* so every old cyan/indigo
+   system. One accent (amber) routed through --acc-* so every old cyan/indigo
    utility in the codebase resolves to it (see tailwind.config.ts). */
 
 :root {

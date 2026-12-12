@@ -20,27 +20,12 @@ export const heroData = {
 };
 
 export const skillsCardData = {
-    title: "Crafting Digital Excellence",
-    description: "I transform ideas into seamless digital experiences, specializing in building modern web and mobile applications. From responsive frontends to robust backend systems, I focus on creating scalable solutions that combine performance with elegant user experiences. My expertise spans across the entire development lifecycle, ensuring your projects are built with the latest industry best practices.",
-    ctaText: "Stuff I'm Good At",
+    ctaText: "full skills",
     ctaLink: "/skills",
-    skills: [
-        { name: "React.js", src: '/icons/react.png' },
-        { name: "Next.js", src: '/icons/next.png' },
-        { name: "TypeScript", src: '/icons/typescript.png' },
-        { name: "Node.js", src: '/icons/nodejs.png' },
-        { name: "Git", src: '/icons/git.png', },
-        { name: "MySQL", src: '/icons/mysql.png' },
-        { name: "MongoDB", src: '/icons/mongodb.png' },
-        { name: "PHP", src: '/icons/php.png' },
-        { name: "Tailwind", src: '/icons/tailwind.png', },
-    ]
 };
 
 export const projectsCardData = {
-    title: "Featured Projects",
-    description: "Passionate about crafting innovative solutions using modern technologies like React.js, Next.js, Node.js, and cloud services. Specialized in developing scalable, user-centric applications with robust architectures and intuitive interfaces. My work includes a donor-funded ad platform with an AI chatbot (Preach Together), a learning and commerce marketplace (Zack Academy), an e-signature document platform (SequiDocs3), and personal projects like Crewdesk, a multi-company hiring and HR platform, and a resumable AI video pipeline.",
-    ctaText: "View Projects",
+    ctaText: "all projects",
     ctaLink: "/projects",
 };
 
@@ -59,12 +44,15 @@ export interface CaseStudyCard {
     metric?: { label: string; value: string };
     proof?: string;
     wide?: boolean;
+    /** Anchor of the matching case study on /projects. */
+    slug?: string;
 }
 
 export const homeCaseStudies: CaseStudyCard[] = [
     {
         tag: "ZIBTEK · TEAM PROJECT",
         title: "Preach Together and Ask Heaven",
+        slug: "preach-together-ask-heaven",
         line: "ZIP-targeted ad platform with a retrieval-augmented chatbot. I fixed lead routing, hardened the AI narration pipeline and cut mobile LCP.",
         flow: ["ad click", "theme + ZIP", "funded donors only"],
         wide: true,
@@ -73,22 +61,26 @@ export const homeCaseStudies: CaseStudyCard[] = [
     {
         tag: "ZIBTEK · FRONTEND",
         title: "Zack Academy",
+        slug: "zack-academy",
         line: "Moved pricing and checkout off the client. Slot reservation and booking concurrency control.",
     },
     {
         tag: "ZIBTEK · FRONTEND LEAD",
         title: "SequiDocs3",
+        slug: "sequidocs3",
         line: "Tiptap document editor and sequential multi-signer signing with field-level permissions.",
     },
     {
         tag: "PERSONAL",
         title: "Crewdesk",
+        slug: "crewdesk",
         line: "Multi-tenant hiring and HR. One isolated database per company.",
         proof: "289 API tests · 17 e2e specs",
     },
     {
         tag: "PERSONAL",
         title: "AI Media Pipeline",
+        slug: "ai-media-pipeline",
         line: "Resumable pipeline for AI video and audio. Re-runs skip finished scenes and retry only failures.",
         flow: ["keyframes", "narration", "clips", "ffmpeg"],
         wide: true,
@@ -210,6 +202,8 @@ export interface ProjectData {
     keyContributions: string[];
     coreFeatures: string[];
     links?: { label: string; href: string }[];
+    /** A short request flow drawn as a terminal card, in place of screenshots. */
+    flow?: { file: string; steps: [string, string][]; result: string };
 }
 
 export const projectsPageData: ProjectData[] = [
@@ -217,6 +211,11 @@ export const projectsPageData: ProjectData[] = [
     {
         title: "Preach Together & Ask Heaven",
         category: "Zibtek",
+        flow: {
+            file: "lead-routing.flow",
+            steps: [["visitor", "clicks a themed ad"], ["api", "read theme + ZIP"], ["api", "rotate funded donors"], ["fallback", "support email"]],
+            result: "lead keeps the clicked theme",
+        },
         note: "Team project: my contributions are listed below",
         description: "A donor-funded, ZIP-targeted gospel ad platform for the Latter-day Saints community in North America, built for a client at Zibtek. Donors fund ad themes in their ZIP codes, the platform runs the campaigns and routes the resulting leads, and Ask Heaven is a public AI chatbot that answers from an approved library of scripture. The system spans an admin app, a marketing site, a Node.js backend and a Python AI service. I took ownership of the live platform and shipped fixes within my first two weeks.",
         stack: ["React 19", "TypeScript", "Vite", "Node.js", "Express", "MongoDB", "FastAPI", "OpenAI", "Stripe", "Google Ads", "GA4"],
@@ -237,6 +236,11 @@ export const projectsPageData: ProjectData[] = [
     {
         title: "Zack Academy",
         category: "Zibtek",
+        flow: {
+            file: "checkout.flow",
+            steps: [["client", "request slot"], ["api", "price + stock check"], ["api", "hold slot, 20 min"], ["gateway", "charge"]],
+            result: "client only renders server data",
+        },
         note: "Team project: frontend only",
         description: "A learning and commerce platform, billed as North America's largest vocational training marketplace, where people find and book classes and administrators run events, venues, attendees and attendance. I worked on the frontend of both the admin (EMS) app and the public marketing site, and wrote tooling to protect the site's SEO during the migration.",
         stack: ["Next.js", "TypeScript", "Tailwind", "Zustand", "TanStack Query", "Zod", "Authorize.Net", "WebMCP", "Python"],
@@ -258,6 +262,11 @@ export const projectsPageData: ProjectData[] = [
     {
         title: "SequiDocs3",
         category: "Zibtek",
+        flow: {
+            file: "signing.flow",
+            steps: [["signer 1", "fills own fields"], ["api", "validate + record"], ["api", "email next signer"], ["repeat", "up to 5 signers"]],
+            result: "each signer edits only their fields",
+        },
         note: "Team project: frontend lead, plus backend fixes. Project since retired",
         description: "The new V3 modules of an existing, complete employee-management platform in the vein of Workday, built for an enterprise client. V3 adds employee hiring and document preparation: building documents and templates, sending them out, and collecting legally binding signatures. I owned frontend delivery, then stepped into the Laravel backend when the signing flow needed rescuing. The project has since been retired.",
         stack: ["React", "Redux", "Bootstrap", "Tiptap", "PostHog", "Laravel 12"],
@@ -281,6 +290,11 @@ export const projectsPageData: ProjectData[] = [
     {
         title: "Crewdesk",
         category: "Personal",
+        flow: {
+            file: "tenancy.flow",
+            steps: [["request", "session + company"], ["api", "role check"], ["api", "company's own database"]],
+            result: "each company's data stays isolated",
+        },
         description: "A multi-company platform that bundles two everyday jobs: Hiring, which sources developers from public GitHub data and scores them against open roles, and People, which runs employee records, leave and work from home. Every company gets its own isolated data and its own rules. It is a personal project: a FastAPI backend with a separate Next.js web app.",
         stack: ["Next.js", "TypeScript", "TanStack Query", "shadcn/ui", "FastAPI", "MongoDB", "Playwright"],
         links: [
@@ -305,6 +319,11 @@ export const projectsPageData: ProjectData[] = [
     {
         title: "AI Media Pipeline",
         category: "Personal",
+        flow: {
+            file: "pipeline.flow",
+            steps: [["manifest", "scenes"], ["stage", "keyframes"], ["stage", "narration + clips"], ["ffmpeg", "final video"]],
+            result: "re-runs skip finished scenes",
+        },
         description: "A generic, resumable pipeline for AI video and audio generation. Long outputs are built from small scenes, so any single piece can be retried, regenerated or reviewed without redoing the rest. Describe a video in a manifest and the pipeline produces keyframes, narration and clips, then assembles the final video with ffmpeg.",
         stack: ["Python", "ffmpeg", "OpenAI", "Gemini"],
         links: [{ label: "View on GitHub", href: "https://github.com/SharathRao99/ai-media-pipeline" }],
@@ -345,59 +364,59 @@ export const projectsPageData: ProjectData[] = [
         title: "Recruitment Management System",
         category: "Raw Conscious",
         stack: ["React", "Tailwind CSS", "PHP", "WordPress", "AWS Cognito"],
-        description: "Led the development of Recruitree, a comprehensive recruitment platform that streamlines the hiring process through dual-dashboard architecture. The system empowers applicants to showcase their portfolios and apply for positions while providing recruiters with powerful tools for job posting and candidate evaluation.",
+        description: "Recruitree, a recruitment platform with two dashboards: applicants build a portfolio and apply for roles, recruiters post jobs and review candidates. I led its development.",
         keyContributions: [
-            "Architected and implemented dual dashboard interfaces using React and Tailwind CSS",
-            "Developed a dynamic skills dataset that evolves with application data",
-            "Integrated Cognito Hosted UI for secure authentication",
-            "Built robust backend infrastructure using PHP and WordPress"
+            "Built the applicant and recruiter dashboards in React and Tailwind CSS",
+            "Built a skills dataset that grows from the skills applicants enter",
+            "Added sign-in through the AWS Cognito Hosted UI",
+            "Built the backend on PHP and WordPress"
         ],
         coreFeatures: [
-            "Portfolio creation and management",
-            "Advanced job search and application system",
-            "Comprehensive application review tools",
-            "Keyboard shortcuts for efficient navigation"
+            "Applicant portfolios",
+            "Job search and applications",
+            "Application review for recruiters",
+            "Keyboard shortcuts for navigation"
         ]
     },
     {
         title: "Monarch AI - Parental Control App",
         category: "Raw Conscious",
         stack: ["React Native", "Node.js", "Express", "Prisma", "MySQL", "Firebase"],
-        description: "Developed Monarch AI, a comprehensive parental control mobile application featuring dual-app architecture (parent and child apps). The solution enables parents to monitor and manage their child's device usage through real-time tracking and control mechanisms.",
+        description: "Monarch AI, a parental control app shipped as two React Native apps: one on the child's device and one for the parent, who sets limits and sees usage and location in real time.",
         keyContributions: [
-            "Designed and implemented intuitive UI/UX for both parent and child applications using React Native",
-            "Integrated Firebase services for authentication, real-time notifications, and data synchronization",
-            "Developed middleware API using Node.js and Express for seamless communication",
-            "Implemented Prisma ORM with MySQL for efficient data management and retrieval",
-            "Created real-time location tracking and app usage monitoring systems"
+            "Designed and built the UI of both the parent and child apps in React Native",
+            "Integrated Firebase for sign-in, real-time notifications and syncing data between devices",
+            "Built the Node.js and Express API that sits between the two apps",
+            "Modelled the data with Prisma on MySQL",
+            "Built real-time location tracking and app usage monitoring"
         ],
         coreFeatures: [
-            "App usage limits and blocking capabilities",
-            "Website URL blocking and content restriction",
-            "Real-time location tracking and monitoring",
-            "Detailed app usage metrics and analytics",
-            "In-app notifications for usage alerts",
-            "Cross-device data synchronization"
+            "App time limits and app blocking",
+            "Website blocking",
+            "Real-time location tracking",
+            "App usage reports",
+            "Usage alerts for parents",
+            "Data synced across devices"
         ]
     },
     {
         title: "Digital Commerce Platform",
         category: "Raw Conscious",
         stack: ["Next.js", "Tailwind CSS", "Cashfree"],
-        description: "Developed an experimental e-commerce platform with a headless architecture, focusing on delivering a simplified checkout experience. The platform combines modern technologies to create a user-friendly solution comparable to established e-commerce platforms while maintaining flexibility and scalability.",
+        description: "An experimental headless e-commerce storefront built around a short checkout, with payments through Cashfree. I built the frontend.",
         keyContributions: [
-            "Built the entire frontend interface using Next.js and Tailwind CSS",
-            "Implemented headless architecture for improved scalability and maintenance",
-            "Integrated Cashfree payment gateway for secure transactions",
-            "Designed and developed an intuitive user interface focused on conversion",
-            "Maintained continuous development and feature improvements"
+            "Built the whole frontend in Next.js and Tailwind CSS",
+            "Kept the storefront headless, separate from the commerce backend",
+            "Integrated the Cashfree payment gateway",
+            "Designed the checkout to take as few steps as possible",
+            "Kept shipping features and fixes after launch"
         ],
         coreFeatures: [
-            "Streamlined checkout process",
-            "User-friendly authentication system",
-            "Integrated payment processing with Cashfree",
-            "Scalable headless architecture",
-            "Responsive and modern design"
+            "Short checkout",
+            "Customer sign-in",
+            "Cashfree payments",
+            "Headless storefront",
+            "Responsive layout"
         ]
     }
 ];

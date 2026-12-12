@@ -67,13 +67,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     title: "Sharath B C | Full Stack Developer",
-    description: "Full-Stack Developer skilled in building scalable web and mobile applications using modern technologies.",
+    description: "Full-stack developer in Bangalore. Payments, multi-tenant platforms, e-signature flows and AI features with React, Next.js, Node and Python.",
     siteName: "Sharath B C Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title: "Sharath B C | Full Stack Developer",
-    description: "Full-Stack Developer skilled in building scalable web and mobile applications.",
+    description: "Full-stack developer in Bangalore. Payments, multi-tenant platforms, e-signature flows and AI features.",
   },
   // No `icons` block: app/icon.png and app/apple-icon.png are picked up by
   // Next's file convention and emitted once each, with content hashes. Listing

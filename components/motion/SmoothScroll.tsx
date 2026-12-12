@@ -17,6 +17,12 @@ export function scrollToTopImmediate() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
 }
 
+/** Jump straight to an element with no animation (used when a route change carries a #hash). */
+export function scrollToTargetImmediate(el: HTMLElement) {
+    if (lenis) lenis.scrollTo(el, { immediate: true, force: true, offset: -112 });
+    else el.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+}
+
 export function scrollToTarget(selector: string) {
     if (lenis) lenis.scrollTo(selector, { duration: 1.2, offset: -96 });
     else document.querySelector(selector)?.scrollIntoView({ behavior: "smooth" });

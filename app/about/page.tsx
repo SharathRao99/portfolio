@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'About Me',
-    description: 'Learn more about Sharath B C, a passionate Full Stack Developer with expertise in React, Next.js, and modern web technologies.',
+    description: 'Sharath B C, full-stack developer at Zibtek in Bangalore: work history, education and how I work.',
     alternates: { canonical: '/about' },
     openGraph: {
         title: 'About Me | Sharath B C',
